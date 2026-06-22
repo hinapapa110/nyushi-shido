@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>入試指導 記録ノート｜小論文・面接</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="入試指導記録">
+<meta name="theme-color" content="#2563eb">
+<link rel="manifest" id="manifestLink">
+<script>
+(function(){
+  try{
+    var m={name:"入試指導 記録ノート",short_name:"入試指導記録",display:"standalone",
+      background_color:"#f4f6f9",theme_color:"#2563eb",start_url:".",scope:"."};
+    var blob=new Blob([JSON.stringify(m)],{type:"application/manifest+json"});
+    document.getElementById('manifestLink').href=URL.createObjectURL(blob);
+  }catch(e){}
+})();
+</script>
+<style>
+  :root{
+    --bg:#f4f6f9; --card:#fff; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb;
+    --brand:#2563eb; --brand-d:#1d4ed8; --soft:#eff4ff;
+    --essay:#7c3aed; --essay-soft:#f3edff;
+    --reason:#db2777; --reason-soft:#fce7f3;
+    --interview:#0d9488; --interview-soft:#e6f6f4;
+    --other:#d97706; --other-soft:#fdf3e3;
+    --danger:#dc2626; --ok:#16a34a; --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+    background:var(--bg);color:var(--ink);font-size:15px;line-height:1.6;}
+  header{background:linear-gradient(135deg,#1d4ed8,#2563eb);color:#fff;padding:16px 22px;
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;box-shadow:var(--shadow);}
+  header h1{font-size:19px;margin:0;font-weight:700;letter-spacing:.5px;}
+  header .sub{font-size:12px;opacity:.85;}
+  header .spacer{flex:1}
+  .toolbtn{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);
+    padding:7px 12px;border-radius:8px;cursor:pointer;font-size:13px;transition:.15s;}
+  .toolbtn:hover{background:rgba(255,255,255,.28)}
+  nav{display:flex;gap:4px;background:var(--card);padding:0 16px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;box-shadow:var(--shadow);}
+  nav button{background:none;border:none;padding:14px 18px;font-size:15px;cursor:pointer;color:var(--muted);
+    border-bottom:3px solid transparent;font-weight:600;}
+  nav button.active{color:var(--brand);border-bottom-color:var(--brand);}
+  main{max-width:1080px;margin:0 auto;padding:22px 16px 80px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:var(--shadow);}
+  h2.sec{font-size:16px;margin:0 0 14px;display:flex;align-items:center;gap:8px;}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin:0 0 5px;}
+  input[type=text],input[type=date],input[type=number],select,textarea{
+    width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:9px;font-size:14px;font-family:inherit;background:#fff;color:var(--ink);}
+  textarea{resize:vertical;min-height:70px;line-height:1.7;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--soft);}
+  .row{display:flex;gap:14px;flex-wrap:wrap;}
+  .row>div{flex:1;min-width:160px;}
+  .field{margin-bottom:14px;}
+  .btn{background:var(--brand);color:#fff;border:none;padding:10px 18px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:.15s;}
+  .btn:hover{background:var(--brand-d)}
+  .btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand);}
+  .btn.sm{padding:6px 12px;font-size:13px;}
+  .btn.danger{background:#fff;color:var(--danger);border:1px solid #f3c6c6;}
+  .btn.danger:hover{background:#fdecec;}
+  .btn.gray{background:#eef1f5;color:var(--ink);}
+  .btn.gray:hover{background:#e2e6ec;}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;}
+  .pill.essay{background:var(--essay-soft);color:var(--essay);}
+  .pill.reason{background:var(--reason-soft);color:var(--reason);}
+  .pill.interview{background:var(--interview-soft);color:var(--interview);}
+  .pill.other{background:var(--other-soft);color:var(--other);}
+  .pill.gray{background:#eef1f5;color:var(--muted);}
+  .muted{color:var(--muted);font-size:13px;}
+  .empty{text-align:center;color:var(--muted);padding:40px 10px;}
+  .empty .big{font-size:34px;margin-bottom:8px;}
+  table{width:100%;border-collapse:collapse;}
+  th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);font-size:14px;vertical-align:top;}
+  th{font-size:12px;color:var(--muted);font-weight:700;}
+  tr.clickable{cursor:pointer;}
+  tr.clickable:hover{background:var(--soft);}
+  .stats{display:flex;gap:14px;flex-wrap:wrap;}
+  .stat{flex:1;min-width:140px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);}
+  .stat .n{font-size:28px;font-weight:800;}
+  .stat .l{font-size:12px;color:var(--muted);}
+  .rating{display:flex;gap:4px;}
+  .star{cursor:pointer;font-size:22px;color:#d1d5db;line-height:1;user-select:none;}
+  .star.on{color:#f59e0b;}
+  .crit-row{display:flex;align-items:center;gap:10px;margin-bottom:8px;}
+  .crit-row .name{flex:0 0 140px;font-size:13px;font-weight:600;}
+  .modal-bg{position:fixed;inset:0;background:rgba(15,23,42,.5);display:flex;align-items:flex-start;justify-content:center;padding:30px 14px;z-index:50;overflow:auto;}
+  .modal{background:var(--card);border-radius:16px;width:100%;max-width:780px;box-shadow:0 20px 60px rgba(0,0,0,.3);}
+  .modal-head{padding:16px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;position:sticky;top:0;background:var(--card);border-radius:16px 16px 0 0;z-index:2;}
+  .modal-head h3{margin:0;font-size:17px;flex:1;}
+  .modal-body{padding:20px 22px;}
+  .modal-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end;background:#fafbfc;border-radius:0 0 16px 16px;position:sticky;bottom:0;}
+  .close-x{background:none;border:none;font-size:24px;cursor:pointer;color:var(--muted);line-height:1;}
+  .qa-item{border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px;background:#fcfcfd;}
+  .qa-item .qa-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;}
+  .qa-q{font-weight:600;}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;}
+  .seg button{background:#fff;border:none;padding:9px 16px;cursor:pointer;font-size:14px;font-weight:600;color:var(--muted);}
+  .seg button.on{color:#fff;}
+  .seg button.on.essay{background:var(--essay);}
+  .seg button.on.reason{background:var(--reason);}
+  .seg button.on.interview{background:var(--interview);}
+  .seg button.on.other{background:var(--other);}
+  .detail-block{margin-bottom:16px;}
+  .detail-block .dl{font-size:12px;color:var(--muted);font-weight:700;margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;}
+  .detail-block .dv{white-space:pre-wrap;}
+  .badge-line{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px;}
+  .search{margin-bottom:14px;}
+  .filterbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px;}
+  .filterbar select,.filterbar input{width:auto;}
+  .scoreband{display:inline-flex;gap:6px;flex-wrap:wrap;}
+  .scoretag{background:#f1f5f9;border-radius:7px;padding:2px 8px;font-size:12px;}
+  .hw{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;margin-bottom:6px;background:#fff;}
+  .hw.done{background:#f0fdf4;border-color:#bbf7d0;}
+  .hw.done .hw-text{text-decoration:line-through;color:var(--muted);}
+  .hw input[type=checkbox]{width:18px;height:18px;}
+  /* 生徒向けフィードバックシート */
+  #printSheet{display:none;}
+  .fs-wrap{max-width:720px;margin:0 auto;padding:24px;font-size:14px;color:#1f2937;}
+  .fs-head{border-bottom:3px solid #2563eb;padding-bottom:10px;margin-bottom:18px;}
+  .fs-h1{font-size:24px;font-weight:800;color:#1d4ed8;}
+  .fs-meta{font-size:14px;color:#444;margin-top:4px;}
+  .fs-title{font-size:18px;font-weight:700;margin-bottom:16px;}
+  .fs-kind{font-size:13px;padding:2px 10px;border-radius:999px;color:#fff;}
+  .fs-kind.essay{background:#7c3aed;}.fs-kind.reason{background:#db2777;}.fs-kind.interview{background:#0d9488;}.fs-kind.other{background:#d97706;}
+  .fs-sec{margin-bottom:16px;}
+  .fs-sec h3{font-size:15px;margin:0 0 6px;padding-left:9px;border-left:5px solid #2563eb;}
+  .fs-body{white-space:pre-wrap;line-height:1.8;}
+  .fs-score{width:100%;border-collapse:collapse;}
+  .fs-score td{padding:6px 8px;border-bottom:1px solid #eee;font-size:14px;}
+  .fs-star{color:#f59e0b;letter-spacing:2px;text-align:right;font-size:16px;}
+  .fs-qa{margin-bottom:8px;}
+  .fs-qa div{margin-top:2px;line-height:1.7;}
+  .fs-hw h3{border-left-color:#d97706;}
+  .fs-foot{margin-top:30px;text-align:right;font-size:11px;color:#999;border-top:1px solid #eee;padding-top:8px;}
+  .ks-item{border:1px solid #e5e7eb;border-radius:8px;padding:10px;margin-bottom:8px;break-inside:avoid;}
+  .ks-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;}
+  .ks-date{color:#888;font-size:13px;margin-left:auto;}
+  .ks-sc{font-size:12px;color:#f59e0b;margin-bottom:4px;}
+  .ks-row{font-size:13px;line-height:1.6;}
+  .ks-row b{color:#444;}
+  /* iPad / タブレット・スマホ対応 */
+  @media (max-width:820px){
+    header{padding:12px 14px;}
+    header h1{font-size:17px;}
+    header .sub{display:none;}
+    .toolbtn{padding:8px 11px;font-size:13px;}
+    nav{padding:0 6px;overflow-x:auto;-webkit-overflow-scrolling:touch;}
+    nav button{padding:12px 12px;white-space:nowrap;}
+    main{padding:16px 10px 90px;}
+    .card{padding:15px;}
+    .modal-bg{padding:0;}
+    .modal{max-width:100%;border-radius:0;min-height:100%;}
+    .modal-head,.modal-foot{border-radius:0;}
+    .stat{min-width:120px;}
+    .crit-row .name{flex:0 0 108px;}
+    .filterbar select,.filterbar input{width:100%;}
+  }
+  /* タッチ端末：iOSの入力時ズーム防止＋タップ領域拡大 */
+  @media (pointer:coarse){
+    input,select,textarea{font-size:16px;}
+    .star{font-size:30px;margin-right:2px;}
+    .btn.sm{padding:8px 14px;}
+    nav button{padding:14px 16px;}
+  }
+  @media print{
+    nav,header .toolbtn,.modal-foot,.no-print{display:none!important;}
+    body{background:#fff;}
+    .card{box-shadow:none;border:1px solid #ccc;}
+    body.print-sheet>*:not(#printSheet){display:none!important;}
+    body.print-sheet #printSheet{display:block!important;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>📝 入試指導 記録ノート</h1>
+    <div class="sub">総合型選抜・学校推薦型選抜 ／ 小論文・面接</div>
+  </div>
+  <div class="spacer"></div>
+  <button class="toolbtn" onclick="openGeminiSettings()">⚙ Gemini設定</button>
+  <button class="toolbtn" onclick="exportData()">⬇ バックアップ書き出し</button>
+  <button class="toolbtn" onclick="document.getElementById('importFile').click()">⬆ 読み込み</button>
+  <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
+</header>
+
+<nav>
+  <button data-tab="dash" class="active" onclick="switchTab('dash')">ダッシュボード</button>
+  <button data-tab="students" onclick="switchTab('students')">生徒</button>
+  <button data-tab="sessions" onclick="switchTab('sessions')">指導記録</button>
+</nav>
+
+<main>
+  <!-- DASHBOARD -->
+  <section id="tab-dash">
+    <div class="stats" id="dashStats"></div>
+    <div class="card">
+      <h2 class="sec">📅 出願・次回指導の予定</h2>
+      <div id="dashUpcoming"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">⏰ 直近の宿題・次回課題</h2>
+      <div id="dashHomework"></div>
+    </div>
+    <div class="card">
+      <h2 class="sec">🕑 最近の指導記録</h2>
+      <div id="dashRecent"></div>
+    </div>
+  </section>
+
+  <!-- STUDENTS -->
+  <section id="tab-students" style="display:none">
+    <div class="card">
+      <h2 class="sec">👤 生徒を追加・編集</h2>
+      <form id="studentForm" onsubmit="saveStudent(event)">
+        <input type="hidden" id="st-id">
+        <div class="row">
+          <div class="field"><label>氏名 *</label><input type="text" id="st-name" required placeholder="例）山田 花子"></div>
+          <div class="field"><label>学年</label>
+            <select id="st-grade"><option>高3</option><option>高2</option><option>高1</option><option>既卒</option><option>その他</option></select>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field"><label>志望大学</label><input type="text" id="st-univ" placeholder="例）〇〇大学"></div>
+          <div class="field"><label>学部・学科</label><input type="text" id="st-faculty" placeholder="例）国際教養学部"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>選抜方式</label>
+            <select id="st-type">
+              <option>総合型選抜</option><option>学校推薦型選抜（公募）</option>
+              <option>学校推薦型選抜（指定校）</option><option>一般選抜</option><option>未定</option>
+            </select>
+          </div>
+          <div class="field"><label>出願・試験時期（メモ）</label><input type="text" id="st-exam" placeholder="例）2026年11月 出願"></div>
+        </div>
+        <div class="row">
+          <div class="field"><label>🎯 出願締切日</label><input type="date" id="st-deadline"></div>
+          <div class="field"><label>📅 次の指導予定</label><input type="date" id="st-nextLesson"></div>
+        </div>
+        <div class="field"><label>メモ（志望理由の方向性・課題など）</label><textarea id="st-note" placeholder="将来像、強み、現状の課題など"></textarea></div>
+        <div style="display:flex;gap:10px;">
+          <button class="btn" type="submit">保存</button>
+          <button class="btn gray" type="button" onclick="resetStudentForm()">クリア</button>
+        </div>
+      </form>
+    </div>
+    <div class="card">
+      <h2 class="sec">一覧 <span class="muted" id="stCount"></span></h2>
+      <input class="search" type="text" id="stSearch" placeholder="🔍 氏名・大学で検索" oninput="renderStudents()">
+      <div id="studentList"></div>
+    </div>
+  </section>
+
+  <!-- SESSIONS -->
+  <section id="tab-sessions" style="display:none">
+    <div style="margin-bottom:14px;"><button class="btn" onclick="openSessionModal()">＋ 新しい指導記録</button></div>
+    <div class="card">
+      <div class="filterbar">
+        <select id="filterStudent" onchange="renderSessions()"><option value="">全ての生徒</option></select>
+        <select id="filterKind" onchange="renderSessions()">
+          <option value="">全種類</option><option value="essay">小論文</option><option value="reason">志望理由書</option><option value="interview">面接</option><option value="other">その他</option>
+        </select>
+        <input type="text" id="sessSearch" placeholder="🔍 テーマ・内容で検索" oninput="renderSessions()">
+      </div>
+      <div id="sessionList"></div>
+    </div>
+  </section>
+
+  <!-- STUDENT CHART (カルテ) -->
+  <section id="studentChartView" style="display:none"></section>
+</main>
+
+<!-- 印刷用シート（画面では非表示） -->
+<div id="printSheet"></div>
+
+<!-- GROWTH MODAL -->
+<div class="modal-bg" id="growthModal" style="display:none">
+  <div class="modal" style="max-width:700px">
+    <div class="modal-head">
+      <h3 id="growthTitle">成長の推移</h3>
+      <button class="close-x" onclick="document.getElementById('growthModal').style.display='none'">×</button>
+    </div>
+    <div class="modal-body" id="growthBody"></div>
+    <div class="modal-foot"><button class="btn gray" onclick="document.getElementById('growthModal').style.display='none'">閉じる</button></div>
+  </div>
+</div>
+
+<!-- GEMINI SETTINGS MODAL -->
+<div class="modal-bg" id="geminiModal" style="display:none">
+  <div class="modal" style="max-width:540px">
+    <div class="modal-head">
+      <h3>⚙ Gemini 自動採点 設定</h3>
+      <button class="close-x" onclick="document.getElementById('geminiModal').style.display='none'">×</button>
+    </div>
+    <div class="modal-body">
+      <div class="muted" style="margin-bottom:14px;line-height:1.8">
+        Google AI Studio（<b>無料</b>）でAPIキーを取得して貼り付けてください。キーは<b>この端末内だけ</b>に保存され、採点を実行したときだけGoogleのAPIに使われます。<br>
+        <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--brand);font-weight:600">→ APIキーを取得（aistudio.google.com）</a>
+      </div>
+      <div class="field"><label>Gemini APIキー</label><input type="password" id="gm-key" placeholder="AIza... で始まるキー"></div>
+      <div class="field"><label>モデル</label>
+        <select id="gm-model">
+          <option value="gemini-2.0-flash">gemini-2.0-flash（推奨・無料枠／速い）</option>
+          <option value="gemini-2.5-flash">gemini-2.5-flash（高精度・無料枠）</option>
+          <option value="gemini-1.5-flash">gemini-1.5-flash（旧バージョン）</option>
+        </select>
+      </div>
+      <div class="muted" style="line-height:1.7">※ 無料枠には1分・1日あたりの利用回数の上限があります。<br>※ 手書き答案も読み取れますが、精度は字のきれいさに左右されます。<br>※ 生徒の答案がGoogleに送信される点はご留意ください（学習利用の可否はAI Studioの設定で確認できます）。</div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn gray" onclick="document.getElementById('geminiModal').style.display='none'">閉じる</button>
+      <button class="btn" onclick="saveGeminiSettings()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- SESSION MODAL -->
+<div class="modal-bg" id="sessionModal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="sessModalTitle">指導記録</h3>
+      <button class="close-x" onclick="closeSessionModal()">×</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="se-id">
+      <div class="row">
+        <div class="field"><label>生徒 *</label><select id="se-student" required></select></div>
+        <div class="field"><label>日付 *</label><input type="date" id="se-date" required></div>
+      </div>
+      <div class="field">
+        <label>指導種類</label>
+        <div class="seg" id="kindSeg">
+          <button type="button" data-k="essay" class="on essay" onclick="setKind('essay')">小論文</button>
+          <button type="button" data-k="reason" onclick="setKind('reason')">志望理由書</button>
+          <button type="button" data-k="interview" onclick="setKind('interview')">面接</button>
+          <button type="button" data-k="other" onclick="setKind('other')">その他</button>
+        </div>
+      </div>
+
+      <!-- ESSAY fields -->
+      <div id="fields-essay">
+        <div class="row">
+          <div class="field"><label>テーマ・課題</label><input type="text" id="se-theme" placeholder="例）AIと教育の未来について"></div>
+          <div class="field" style="flex:0 0 130px;"><label>字数</label><input type="number" id="se-words" placeholder="800"></div>
+        </div>
+        <div class="field">
+          <label id="docCritLabel">評価観点（5段階）</label>
+          <div id="essayCriteria"></div>
+        </div>
+        <div class="field" style="border:1px dashed var(--essay);border-radius:10px;padding:12px;background:var(--essay-soft)">
+          <label style="color:var(--essay);font-size:14px">🤖 AI採点アシスト（無料・コピペ連携）</label>
+          <div class="muted" style="margin-bottom:8px">PDFを読み込み → プロンプトをコピー → 普段使う無料のAI(ChatGPT / Claude / Gemini)に貼る → 返答を貼り戻すと★評価と講評が自動で埋まります。<b>最終判断は先生が行ってください。</b></div>
+          <input type="file" id="ai-pdf" accept="application/pdf" onchange="handleAiPdf(event)">
+          <div id="ai-pdf-status" class="muted" style="margin-top:6px"></div>
+          <div id="ai-pages" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+          <div id="ai-actions" style="display:none;margin-top:10px">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+              <button type="button" class="btn sm" style="background:var(--essay)" onclick="gradeWithGemini()" id="ai-gemini-btn">✨ Geminiで自動採点</button>
+              <button type="button" class="btn sm gray" onclick="copyAiPrompt()">📋 プロンプトをコピー（他のAIに貼る）</button>
+            </div>
+            <div class="muted" id="ai-extract-note" style="margin-top:6px"></div>
+            <div class="muted" id="ai-gemini-status" style="margin-top:4px"></div>
+            <details style="margin-top:10px">
+              <summary style="cursor:pointer;font-size:13px;color:var(--muted)">手動連携（他のAIの返答を貼り付ける場合）</summary>
+              <div style="margin-top:8px">
+                <textarea id="ai-result" placeholder="AIの返答をそのまま貼り付けて「結果を反映」を押してください"></textarea>
+                <button type="button" class="btn sm ghost" style="margin-top:6px;color:var(--essay);border-color:var(--essay)" onclick="applyAiResult()">↩ 結果を反映</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERVIEW fields -->
+      <div id="fields-interview" style="display:none">
+        <div class="field">
+          <label>想定問答（質問と回答メモ）</label>
+          <div id="qaList"></div>
+          <button type="button" class="btn ghost sm" onclick="addQA()">＋ 質問を追加</button>
+        </div>
+        <div class="field">
+          <label>評価観点（5段階）</label>
+          <div id="interviewCriteria"></div>
+        </div>
+        <div class="field" style="border:1px dashed var(--interview);border-radius:10px;padding:12px;background:var(--interview-soft)">
+          <label style="color:var(--interview);font-size:14px">🎙️ AI分析アシスト（録音・無料）</label>
+          <div class="muted" style="margin-bottom:8px">面接練習の録音を読み込むと、Geminiが文字起こし＋評価します（声・話し方・内容・論理性）。<b>表情・姿勢は録音では判断できないため、最終評価は先生が行ってください。</b></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">
+            <input type="file" id="ai-audio" accept="audio/*" onchange="handleAiAudio(event)">
+            <span class="muted">または</span>
+            <button type="button" class="btn sm gray" id="ai-rec-btn" onclick="toggleRecording()">⏺ その場で録音</button>
+          </div>
+          <audio id="ai-audio-player" controls style="display:none;width:100%;margin-bottom:8px"></audio>
+          <div id="ai-audio-status" class="muted"></div>
+          <div id="ai-audio-actions" style="display:none;margin-top:10px">
+            <button type="button" class="btn sm" style="background:var(--interview)" onclick="analyzeInterviewWithGemini()" id="ai-int-gemini-btn">✨ Geminiで録音を分析</button>
+            <div class="muted" id="ai-int-gemini-status" style="margin-top:6px"></div>
+            <details style="margin-top:10px">
+              <summary style="cursor:pointer;font-size:13px;color:var(--muted)">手動連携（他のAIの返答を貼り付ける場合）</summary>
+              <div style="margin-top:8px">
+                <textarea id="ai-int-result" placeholder="AIの返答（JSON）を貼り付けて「結果を反映」"></textarea>
+                <button type="button" class="btn sm ghost" style="margin-top:6px;color:var(--interview);border-color:var(--interview)" onclick="applyInterviewResult()">↩ 結果を反映</button>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+
+      <div class="field"><label>👍 良かった点</label><textarea id="se-good" placeholder="評価できる点、伸びた点"></textarea></div>
+      <div class="field"><label>✏️ 改善点・アドバイス</label><textarea id="se-improve" placeholder="次に向けて直すべき点"></textarea></div>
+      <div class="field"><label>📌 次回までの宿題・課題</label><textarea id="se-homework" placeholder="次回までにやってくること"></textarea></div>
+      <div class="field"><label>📝 総合所見・その他メモ</label><textarea id="se-memo"></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn danger" id="se-delete" onclick="deleteSession()" style="margin-right:auto;display:none">削除</button>
+      <button class="btn gray" onclick="closeSessionModal()">キャンセル</button>
+      <button class="btn" onclick="saveSession()">保存</button>
+    </div>
+  </div>
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-bg" id="detailModal" style="display:none">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="detailTitle">記録の詳細</h3>
+      <button class="toolbtn no-print" style="color:#333;background:#eef1f5;border-color:#ddd" onclick="window.print()">🖨 印刷</button>
+      <button class="close-x no-print" onclick="document.getElementById('detailModal').style.display='none'">×</button>
+    </div>
+    <div class="modal-body" id="detailBody"></div>
+    <div class="modal-foot no-print">
+      <button class="btn ghost" id="detailSheetBtn" style="margin-right:auto">📄 生徒用シート（PDF）</button>
+      <button class="btn gray" onclick="document.getElementById('detailModal').style.display='none'">閉じる</button>
+      <button class="btn" id="detailEditBtn">編集</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+</script>
+<script>
+/* ---------- データ層 ---------- */
+const KEY='nyushiShidoData_v1';
+let DB={students:[],sessions:[]};
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d){DB=d;DB.students=DB.students||[];DB.sessions=DB.sessions||[];}}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(DB));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7);}
+load();
+
+const ESSAY_CRIT=['構成・論理展開','問いへの応答','内容・具体性','表現・語彙','原稿用紙の作法'];
+const REASON_CRIT=['志望理由の一貫性','経験・自己分析の具体性','大学・学部研究の深さ','将来像とのつながり','文章表現・構成'];
+const INTERVIEW_CRIT=['志望理由の明確さ','自己分析','受け答えの論理性','態度・マナー','声・表情・熱意'];
+const KIND_LABEL={essay:'小論文',reason:'志望理由書',interview:'面接',other:'その他'};
+const KIND_COLOR={essay:'#7c3aed',reason:'#db2777',interview:'#0d9488',other:'#d97706'};
+let docCrit=ESSAY_CRIT,docLabel='小論文';
+function sessionTitle(s){
+  if(s.kind==='interview')return '面接練習';
+  return s.theme||KIND_LABEL[s.kind]||'指導';
+}
+function daysUntil(d){
+  if(!d)return null;
+  const today=new Date();today.setHours(0,0,0,0);
+  const t=new Date(d+'T00:00:00');
+  return Math.round((t-today)/86400000);
+}
+function fmtCountdown(days){
+  if(days==null)return '';
+  if(days>0)return 'あと'+days+'日';
+  if(days===0)return '本日';
+  return Math.abs(days)+'日経過';
+}
+function deadlineColor(days){
+  if(days==null)return 'var(--ink)';
+  if(days<=14)return '#dc2626';
+  if(days<=30)return '#d97706';
+  return 'var(--ink)';
+}
+
+/* ---------- タブ ---------- */
+function switchTab(t){
+  currentChartId=null;
+  document.getElementById('studentChartView').style.display='none';
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));
+  ['dash','students','sessions'].forEach(s=>document.getElementById('tab-'+s).style.display=s===t?'block':'none');
+  if(t==='dash')renderDash();
+  if(t==='students')renderStudents();
+  if(t==='sessions')renderSessions();
+}
+
+/* ---------- 生徒 ---------- */
+function saveStudent(e){
+  e.preventDefault();
+  const id=document.getElementById('st-id').value||uid();
+  const s={id,name:val('st-name'),grade:val('st-grade'),univ:val('st-univ'),
+    faculty:val('st-faculty'),type:val('st-type'),exam:val('st-exam'),note:val('st-note'),
+    deadline:val('st-deadline'),nextLesson:val('st-nextLesson')};
+  const i=DB.students.findIndex(x=>x.id===id);
+  if(i>=0)DB.students[i]=s;else DB.students.push(s);
+  save();resetStudentForm();renderStudents();
+  toast('生徒を保存しました');
+}
+function editStudent(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  ['name','grade','univ','faculty','type','exam','note','deadline','nextLesson'].forEach(k=>{document.getElementById('st-'+k).value=s[k]||'';});
+  document.getElementById('st-id').value=s.id;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function resetStudentForm(){document.getElementById('studentForm').reset();document.getElementById('st-id').value='';}
+function deleteStudent(id){
+  const s=DB.students.find(x=>x.id===id);
+  const n=DB.sessions.filter(x=>x.studentId===id).length;
+  if(!confirm(`「${s.name}」を削除しますか？\n関連する指導記録 ${n}件 も削除されます。`))return;
+  DB.students=DB.students.filter(x=>x.id!==id);
+  DB.sessions=DB.sessions.filter(x=>x.studentId!==id);
+  save();renderStudents();
+}
+function renderStudents(){
+  const q=val('stSearch').toLowerCase();
+  const list=DB.students.filter(s=>!q||(s.name+s.univ+s.faculty).toLowerCase().includes(q));
+  document.getElementById('stCount').textContent=`（${DB.students.length}名）`;
+  const el=document.getElementById('studentList');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="big">👤</div>生徒がまだ登録されていません</div>`;return;}
+  el.innerHTML='<table><thead><tr><th>氏名</th><th>志望</th><th>方式</th><th>時期</th><th>記録</th><th></th></tr></thead><tbody>'+
+    list.map(s=>{
+      const cnt=DB.sessions.filter(x=>x.studentId===s.id).length;
+      return `<tr>
+        <td><b style="cursor:pointer;color:var(--brand)" onclick="openStudentChart('${s.id}')">${esc(s.name)}</b><div class="muted">${esc(s.grade||'')}</div></td>
+        <td>${esc(s.univ||'-')}<div class="muted">${esc(s.faculty||'')}</div></td>
+        <td><span class="pill gray">${esc(s.type||'')}</span></td>
+        <td class="muted">${esc(s.exam||'-')}</td>
+        <td>${cnt}件</td>
+        <td style="white-space:nowrap">
+          <button class="btn sm" style="background:var(--brand)" onclick="openStudentChart('${s.id}')">📋 カルテ</button>
+          <button class="btn sm gray" onclick="editStudent('${s.id}')">編集</button>
+          <button class="btn sm danger" onclick="deleteStudent('${s.id}')">削除</button>
+        </td></tr>`;
+    }).join('')+'</tbody></table>';
+}
+
+/* ---------- セッション：モーダル ---------- */
+let curKind='essay';
+function fillStudentSelects(){
+  const opts='<option value="">— 選択 —</option>'+DB.students.map(s=>`<option value="${s.id}">${esc(s.name)}（${esc(s.univ||'未定')}）</option>`).join('');
+  document.getElementById('se-student').innerHTML=opts;
+  const fopts='<option value="">全ての生徒</option>'+DB.students.map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  const fs=document.getElementById('filterStudent');const cur=fs.value;fs.innerHTML=fopts;fs.value=cur;
+}
+function setKind(k){
+  curKind=k;
+  document.querySelectorAll('#kindSeg button').forEach(b=>{
+    b.className=b.dataset.k===k?('on '+k):'';
+  });
+  const isDoc=(k==='essay'||k==='reason');
+  document.getElementById('fields-essay').style.display=isDoc?'block':'none';
+  document.getElementById('fields-interview').style.display=k==='interview'?'block':'none';
+  if(isDoc){
+    docCrit=(k==='reason')?REASON_CRIT:ESSAY_CRIT;
+    docLabel=KIND_LABEL[k];
+    buildCriteria('essayCriteria',docCrit,null);
+    const dl=document.getElementById('docCritLabel');if(dl)dl.textContent=docLabel+'の評価観点（5段階）';
+  }
+}
+function buildCriteria(containerId,crits,values){
+  document.getElementById(containerId).innerHTML=crits.map((c,i)=>{
+    const v=values&&values[c]?values[c]:0;
+    return `<div class="crit-row"><span class="name">${c}</span><div class="rating" data-crit="${esc(c)}">${
+      [1,2,3,4,5].map(n=>`<span class="star ${n<=v?'on':''}" onclick="setStar(this,${n})">★</span>`).join('')
+    }</div></div>`;
+  }).join('');
+}
+function setStar(el,n){
+  const stars=[...el.parentElement.children];
+  const cur=el.classList.contains('on')&&stars.indexOf(el)===n-1&&!stars[n]?n:n;
+  stars.forEach((s,i)=>s.classList.toggle('on',i<n));
+}
+function readCriteria(containerId){
+  const out={};
+  document.querySelectorAll('#'+containerId+' .rating').forEach(r=>{
+    out[r.dataset.crit]=[...r.children].filter(s=>s.classList.contains('on')).length;
+  });
+  return out;
+}
+function addQA(q='',a=''){
+  const div=document.createElement('div');div.className='qa-item';
+  div.innerHTML=`<div class="qa-head"><span class="qa-q">Q</span><button type="button" class="btn sm danger" onclick="this.closest('.qa-item').remove()">削除</button></div>
+    <input type="text" class="qa-q-in" placeholder="質問（例）志望理由を教えてください" value="${esc(q)}" style="margin-bottom:6px">
+    <textarea class="qa-a-in" placeholder="回答内容・指導メモ">${esc(a)}</textarea>`;
+  document.getElementById('qaList').appendChild(div);
+}
+function readQA(){
+  return [...document.querySelectorAll('#qaList .qa-item')].map(it=>({
+    q:it.querySelector('.qa-q-in').value,a:it.querySelector('.qa-a-in').value
+  })).filter(x=>x.q||x.a);
+}
+function openSessionModal(sess){
+  fillStudentSelects();
+  document.getElementById('se-id').value=sess?sess.id:'';
+  document.getElementById('se-student').value=sess?sess.studentId:'';
+  document.getElementById('se-date').value=sess?sess.date:new Date().toISOString().slice(0,10);
+  setKind(sess?sess.kind:'essay');
+  setVal('se-theme',sess?sess.theme:'');
+  setVal('se-words',sess?sess.words:'');
+  setVal('se-good',sess?sess.good:'');
+  setVal('se-improve',sess?sess.improve:'');
+  setVal('se-homework',sess?sess.homework:'');
+  setVal('se-memo',sess?sess.memo:'');
+  buildCriteria('essayCriteria',docCrit,sess&&(sess.kind==='essay'||sess.kind==='reason')?sess.scores:null);
+  buildCriteria('interviewCriteria',INTERVIEW_CRIT,sess&&sess.kind==='interview'?sess.scores:null);
+  document.getElementById('qaList').innerHTML='';
+  if(sess&&sess.qa&&sess.qa.length)sess.qa.forEach(x=>addQA(x.q,x.a));else if(!sess)addQA();
+  document.getElementById('sessModalTitle').textContent=sess?'指導記録を編集':'新しい指導記録';
+  document.getElementById('se-delete').style.display=sess?'inline-block':'none';
+  resetAiAssist();resetAiAudio();
+  document.getElementById('sessionModal').style.display='flex';
+}
+function closeSessionModal(){document.getElementById('sessionModal').style.display='none';}
+function saveSession(){
+  const studentId=val('se-student'),date=val('se-date');
+  if(!studentId){alert('生徒を選択してください');return;}
+  if(!date){alert('日付を入力してください');return;}
+  const id=val('se-id')||uid();
+  const s={id,studentId,date,kind:curKind,
+    theme:val('se-theme'),words:val('se-words'),
+    scores:(curKind==='essay'||curKind==='reason')?readCriteria('essayCriteria'):curKind==='interview'?readCriteria('interviewCriteria'):{},
+    qa:curKind==='interview'?readQA():[],
+    good:val('se-good'),improve:val('se-improve'),homework:val('se-homework'),memo:val('se-memo'),
+    hwDone:false};
+  const i=DB.sessions.findIndex(x=>x.id===id);
+  if(i>=0){s.hwDone=DB.sessions[i].hwDone||false;DB.sessions[i]=s;}else DB.sessions.push(s);
+  save();closeSessionModal();renderSessions();refreshChartIfOpen();
+  toast('指導記録を保存しました');
+}
+function deleteSession(){
+  const id=val('se-id');if(!id)return;
+  if(!confirm('この指導記録を削除しますか？'))return;
+  DB.sessions=DB.sessions.filter(x=>x.id!==id);
+  save();closeSessionModal();renderSessions();refreshChartIfOpen();
+}
+
+/* ---------- セッション：一覧 ---------- */
+function studentName(id){const s=DB.students.find(x=>x.id===id);return s?s.name:'(削除済み)';}
+function avgScore(s){const v=Object.values(s.scores||{}).filter(n=>n>0);return v.length?(v.reduce((a,b)=>a+b,0)/v.length):0;}
+function renderSessions(){
+  fillStudentSelects();
+  const fs=val('filterStudent'),fk=val('filterKind'),q=val('sessSearch').toLowerCase();
+  let list=DB.sessions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(fs)list=list.filter(s=>s.studentId===fs);
+  if(fk)list=list.filter(s=>s.kind===fk);
+  if(q)list=list.filter(s=>((s.theme||'')+(s.good||'')+(s.improve||'')+(s.memo||'')+JSON.stringify(s.qa||'')).toLowerCase().includes(q));
+  const el=document.getElementById('sessionList');
+  if(!list.length){el.innerHTML=`<div class="empty"><div class="big">🗒️</div>指導記録がありません</div>`;return;}
+  el.innerHTML=list.map(s=>{
+    const av=avgScore(s);
+    const star=av?` ・ <span style="color:#f59e0b">★${av.toFixed(1)}</span>`:'';
+    const title=sessionTitle(s);
+    const hw=s.homework?`<div class="muted" style="margin-top:4px">📌 ${esc(trim(s.homework,40))} ${s.hwDone?'<span class="pill" style="background:#dcfce7;color:#16a34a">完了</span>':''}</div>`:'';
+    return `<div style="border-bottom:1px solid var(--line);padding:12px 4px;" class="clickable" onclick="showDetail('${s.id}')">
+      <div class="badge-line">
+        <span class="pill ${s.kind}">${KIND_LABEL[s.kind]}</span>
+        <b>${esc(title)}</b>
+      </div>
+      <div class="muted">${esc(studentName(s.studentId))} ・ ${esc(s.date)}${star}</div>
+      ${hw}
+    </div>`;
+  }).join('');
+}
+
+/* ---------- 詳細表示 ---------- */
+function showDetail(id){
+  const s=DB.sessions.find(x=>x.id===id);if(!s)return;
+  const st=DB.students.find(x=>x.id===s.studentId);
+  const title=sessionTitle(s);
+  document.getElementById('detailTitle').innerHTML=`<span class="pill ${s.kind}">${KIND_LABEL[s.kind]}</span> ${esc(title)}`;
+  let h='';
+  h+=`<div class="detail-block"><div class="dv"><b>${esc(studentName(s.studentId))}</b>${st&&st.univ?' ／ '+esc(st.univ)+(st.faculty?' '+esc(st.faculty):''):''} ／ ${esc(s.date)}</div></div>`;
+  if((s.kind==='essay'||s.kind==='reason')&&s.words)h+=detailBlock('字数',s.words+'字');
+  if(s.scores&&Object.keys(s.scores).length){
+    const tags=Object.entries(s.scores).filter(([,v])=>v>0).map(([k,v])=>`<span class="scoretag">${esc(k)} <b style="color:#f59e0b">${'★'.repeat(v)}</b></span>`).join('');
+    if(tags)h+=`<div class="detail-block"><div class="dl">評価（平均 ★${avgScore(s).toFixed(1)}）</div><div class="scoreband">${tags}</div></div>`;
+  }
+  if(s.qa&&s.qa.length){
+    h+=`<div class="detail-block"><div class="dl">想定問答</div>`+s.qa.map(x=>`<div class="qa-item"><div class="qa-q">Q. ${esc(x.q)}</div><div class="dv" style="margin-top:4px">${esc(x.a)||'<span class="muted">（メモなし）</span>'}</div></div>`).join('')+`</div>`;
+  }
+  if(s.good)h+=detailBlock('👍 良かった点',s.good);
+  if(s.improve)h+=detailBlock('✏️ 改善点・アドバイス',s.improve);
+  if(s.homework)h+=`<div class="detail-block"><div class="dl">📌 次回までの宿題</div><label class="hw ${s.hwDone?'done':''}" style="cursor:pointer"><input type="checkbox" ${s.hwDone?'checked':''} onchange="toggleHw('${s.id}',this.checked)"><span class="hw-text dv">${esc(s.homework)}</span></label></div>`;
+  if(s.memo)h+=detailBlock('📝 総合所見・メモ',s.memo);
+  document.getElementById('detailBody').innerHTML=h;
+  document.getElementById('detailEditBtn').onclick=()=>{document.getElementById('detailModal').style.display='none';openSessionModal(s);};
+  document.getElementById('detailSheetBtn').onclick=()=>printFeedbackSheet(s.id);
+  document.getElementById('detailModal').style.display='flex';
+}
+function detailBlock(label,val){return `<div class="detail-block"><div class="dl">${label}</div><div class="dv">${esc(val)}</div></div>`;}
+function toggleHw(id,v){const s=DB.sessions.find(x=>x.id===id);if(s){s.hwDone=v;save();renderSessions();renderDash();refreshChartIfOpen();}}
+
+/* ---------- ダッシュボード ---------- */
+function renderDash(){
+  const sc=DB.sessions.length,stc=DB.students.length;
+  const ec=DB.sessions.filter(s=>s.kind==='essay').length;
+  const rc=DB.sessions.filter(s=>s.kind==='reason').length;
+  const ic=DB.sessions.filter(s=>s.kind==='interview').length;
+  document.getElementById('dashStats').innerHTML=`
+    <div class="stat"><div class="n">${stc}</div><div class="l">指導中の生徒</div></div>
+    <div class="stat"><div class="n">${sc}</div><div class="l">指導記録（合計）</div></div>
+    <div class="stat"><div class="n" style="color:var(--essay)">${ec}</div><div class="l">小論文</div></div>
+    <div class="stat"><div class="n" style="color:var(--reason)">${rc}</div><div class="l">志望理由書</div></div>
+    <div class="stat"><div class="n" style="color:var(--interview)">${ic}</div><div class="l">面接</div></div>`;
+  // 出願・次回予定
+  const ups=DB.students.filter(s=>s.deadline||s.nextLesson)
+    .map(s=>({s,d:s.deadline?daysUntil(s.deadline):Infinity}))
+    .sort((a,b)=>a.d-b.d).slice(0,8);
+  document.getElementById('dashUpcoming').innerHTML=ups.length?ups.map(({s})=>{
+    const dd=s.deadline?daysUntil(s.deadline):null;
+    const dl=s.deadline?` ・ 🎯 <span style="color:${deadlineColor(dd)};font-weight:700">出願${fmtCountdown(dd)}</span> <span class="muted">(${esc(s.deadline)})</span>`:'';
+    const nl=s.nextLesson?` ・ 📅 次回 ${esc(s.nextLesson)}`:'';
+    return `<div class="clickable" style="padding:8px 4px;border-bottom:1px solid var(--line)" onclick="openStudentChart('${s.id}')">
+      <b>${esc(s.name)}</b> <span class="muted">${esc(s.univ||'')}</span>${dl}${nl}</div>`;
+  }).join(''):`<div class="muted">出願締切日・次回予定が設定された生徒はいません。生徒の編集画面で設定できます。</div>`;
+  // 未完了の宿題
+  const hw=DB.sessions.filter(s=>s.homework&&!s.hwDone).sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,8);
+  document.getElementById('dashHomework').innerHTML=hw.length?hw.map(s=>
+    `<div class="hw"><input type="checkbox" onchange="toggleHw('${s.id}',this.checked)">
+     <div class="hw-text"><b>${esc(studentName(s.studentId))}</b>：${esc(s.homework)} <span class="muted">（${esc(s.date)} ${KIND_LABEL[s.kind]}）</span></div></div>`
+  ).join(''):`<div class="muted">未完了の宿題はありません 🎉</div>`;
+  // 最近の記録
+  const recent=DB.sessions.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).slice(0,6);
+  document.getElementById('dashRecent').innerHTML=recent.length?recent.map(s=>{
+    const title=sessionTitle(s);
+    return `<div style="padding:8px 4px;border-bottom:1px solid var(--line)" class="clickable" onclick="showDetail('${s.id}')">
+      <span class="pill ${s.kind}">${KIND_LABEL[s.kind]}</span> <b>${esc(title)}</b>
+      <span class="muted"> — ${esc(studentName(s.studentId))} ・ ${esc(s.date)}</span></div>`;
+  }).join(''):`<div class="muted">まだ記録がありません。「指導記録」タブから追加できます。</div>`;
+}
+
+/* ---------- バックアップ ---------- */
+function exportData(){
+  const blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='入試指導記録_'+new Date().toISOString().slice(0,10)+'.json';a.click();
+}
+function importData(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{const d=JSON.parse(r.result);
+      if(!d.students||!d.sessions)throw 0;
+      if(!confirm('読み込むと現在のデータは上書きされます。続けますか？'))return;
+      DB=d;save();switchTab('dash');toast('読み込みました');
+    }catch(err){alert('ファイルを読み込めませんでした。');}
+  };r.readAsText(f);e.target.value='';
+}
+
+/* ---------- AI採点アシスト（無料・コピペ連携） ---------- */
+let aiPdfText='',aiPdfImages=[];
+function resetAiAssist(){
+  aiPdfText='';aiPdfImages=[];
+  const f=document.getElementById('ai-pdf');if(f)f.value='';
+  setHtml('ai-pages','');setText('ai-pdf-status','');setText('ai-extract-note','');
+  const r=document.getElementById('ai-result');if(r)r.value='';
+  const a=document.getElementById('ai-actions');if(a)a.style.display='none';
+}
+async function handleAiPdf(e){
+  const f=e.target.files[0];if(!f)return;
+  const status=document.getElementById('ai-pdf-status');
+  if(!window.pdfjsLib){status.textContent='⚠ PDF読み取りライブラリを読み込めませんでした（インターネット接続が必要です）。';return;}
+  status.textContent='読み込み中…';aiPdfText='';aiPdfImages=[];
+  try{
+    const buf=await f.arrayBuffer();
+    const pdf=await pdfjsLib.getDocument({data:buf}).promise;
+    const pagesEl=document.getElementById('ai-pages');pagesEl.innerHTML='';
+    const maxPages=Math.min(pdf.numPages,6);let text='';
+    for(let i=1;i<=maxPages;i++){
+      const page=await pdf.getPage(i);
+      const tc=await page.getTextContent();
+      text+=tc.items.map(it=>it.str).join('')+'\n';
+      const vp=page.getViewport({scale:1.4});
+      const cv=document.createElement('canvas');cv.width=vp.width;cv.height=vp.height;
+      await page.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise;
+      const url=cv.toDataURL('image/jpeg',0.82);aiPdfImages.push(url);
+      const a=document.createElement('a');a.href=url;a.download='答案_p'+i+'.jpg';
+      a.title='クリックで答案画像を保存（手書きの場合はこの画像をAIにアップしてください）';
+      a.innerHTML=`<img src="${url}" style="height:88px;border:1px solid #ccc;border-radius:6px">`;
+      pagesEl.appendChild(a);
+    }
+    aiPdfText=text.trim();
+    const hasText=aiPdfText.replace(/\s/g,'').length>30;
+    let note=hasText?'✅ 文字を抽出できました（プロンプトに本文が含まれます）'
+      :'✍️ 文字が少なめ＝手書きの可能性。上の答案画像を保存し、プロンプトと一緒にAIへアップしてください';
+    if(pdf.numPages>maxPages)note+=` ※先頭${maxPages}ページのみ`;
+    setText('ai-extract-note',note);
+    status.textContent=`${pdf.numPages}ページを読み込みました。`;
+    document.getElementById('ai-actions').style.display='block';
+  }catch(err){status.textContent='読み込みに失敗しました：'+err.message;}
+}
+function buildAiPrompt(){
+  const hasText=aiPdfText.replace(/\s/g,'').length>30;
+  const body=hasText?`\n\n【${docLabel} 本文】\n${aiPdfText}`
+    :`\n\n【${docLabel} 本文】\n※本文は別途アップロードした答案画像を読み取ってください。`;
+  const extra=curKind==='reason'
+    ? 'これは大学に提出する「志望理由書」です。志望動機の一貫性、経験・自己分析の具体性、大学・学部研究の深さ、将来像とのつながり、文章構成に注目してください。\n'
+    : '';
+  return `あなたは大学入試（総合型選抜・学校推薦型選抜）の${docLabel}指導の専門家です。
+以下の高校生の${docLabel}を、各観点を1〜5の5段階で採点し、指導コメントを作成してください。
+${extra}辛口になりすぎず、生徒が次に何を直せばよいかを具体的に示してください。
+
+【評価観点（各1〜5点）】
+${docCrit.map((c,i)=>`${i+1}. ${c}`).join('\n')}
+
+【出力形式】必ず下記のJSONのみを出力してください（前後に説明文を付けない）：
+{
+  "theme": "${docLabel}のテーマ・志望校など（読み取れれば。不明なら空文字）",
+  "wordCount": 推定字数を数値で,
+  "scores": {
+${docCrit.map(c=>`    "${c}": 1〜5の整数`).join(',\n')}
+  },
+  "good": "良かった点（2〜3文）",
+  "improve": "改善点・次への具体的アドバイス（2〜3文）",
+  "comment": "総合講評（3〜4文）"
+}${body}`;
+}
+function copyAiPrompt(){
+  const t=buildAiPrompt();
+  const done=()=>toast('コピーしました。AIに貼り付けてください'+(aiPdfText.replace(/\s/g,'').length>30?'':'（手書きは答案画像も添付）'));
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));
+  }else fallbackCopy(t,done);
+}
+function fallbackCopy(t,cb){
+  const ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();try{document.execCommand('copy');cb();}catch(e){alert('コピーできませんでした。手動で選択してください。');}ta.remove();
+}
+/* ---------- Gemini 自動採点 ---------- */
+const GM_KEY='geminiApiKey',GM_MODEL='geminiModel';
+function getGeminiKey(){return localStorage.getItem(GM_KEY)||'';}
+function getGeminiModel(){return localStorage.getItem(GM_MODEL)||'gemini-2.0-flash';}
+function openGeminiSettings(){
+  setVal('gm-key',getGeminiKey());setVal('gm-model',getGeminiModel());
+  document.getElementById('geminiModal').style.display='flex';
+}
+function saveGeminiSettings(){
+  localStorage.setItem(GM_KEY,val('gm-key'));
+  localStorage.setItem(GM_MODEL,val('gm-model'));
+  document.getElementById('geminiModal').style.display='none';
+  toast('Gemini設定を保存しました');
+}
+async function gradeWithGemini(){
+  const key=getGeminiKey();
+  if(!key){alert('先に「⚙ Gemini設定」でAPIキーを登録してください。');openGeminiSettings();return;}
+  if(!aiPdfText && !aiPdfImages.length){alert('先にPDFを読み込んでください。');return;}
+  const btn=document.getElementById('ai-gemini-btn');const status=document.getElementById('ai-gemini-status');
+  const old=btn.textContent;btn.disabled=true;btn.textContent='採点中…';
+  status.textContent='⏳ Geminiに送信して採点しています…';
+  try{
+    const hasText=aiPdfText.replace(/\s/g,'').length>30;
+    const parts=[{text:buildAiPrompt()}];
+    if(!hasText)aiPdfImages.forEach(url=>parts.push({inline_data:{mime_type:'image/jpeg',data:url.split(',')[1]}}));
+    const model=getGeminiModel();
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.4,responseMimeType:'application/json'}})
+    });
+    if(!res.ok){
+      let msg='APIエラー '+res.status;
+      try{const ej=await res.json();if(ej.error&&ej.error.message)msg+='：'+ej.error.message;}catch(e){}
+      if(res.status===400)msg+='\n（APIキーが正しいか確認してください）';
+      if(res.status===429)msg+='\n（無料枠の上限に達した可能性があります。少し待って再試行してください）';
+      throw new Error(msg);
+    }
+    const data=await res.json();
+    const txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts[0].text;
+    if(!txt)throw new Error('応答が空でした。モデルを変えて再試行してください。');
+    setVal('ai-result',txt);
+    applyAiResult();
+    status.textContent='✅ Geminiの採点を反映しました。内容を確認・修正して保存してください。';
+  }catch(err){
+    status.textContent='❌ '+err.message;
+    alert('採点に失敗しました：\n'+err.message);
+  }finally{btn.disabled=false;btn.textContent=old;}
+}
+
+function applyAiResult(){
+  const raw=val('ai-result');
+  if(!raw){alert('AIの返答を貼り付けてください');return;}
+  const m=raw.match(/\{[\s\S]*\}/);
+  if(!m){alert('JSONが見つかりませんでした。AIの返答をそのまま貼り付けてください。');return;}
+  let data;try{data=JSON.parse(m[0]);}catch(e){alert('JSONを読み取れませんでした：'+e.message);return;}
+  if(data.theme&&!val('se-theme'))setVal('se-theme',data.theme);
+  if(data.wordCount&&!val('se-words'))setVal('se-words',data.wordCount);
+  if(data.scores)buildCriteria('essayCriteria',docCrit,data.scores);
+  if(data.good)setVal('se-good',data.good);
+  if(data.improve)setVal('se-improve',data.improve);
+  if(data.comment)setVal('se-memo',(val('se-memo')?val('se-memo')+'\n\n':'')+'【AI講評】'+data.comment);
+  toast('AIの採点を反映しました。内容を確認・修正して保存してください');
+}
+
+/* ---------- 面接：録音のAI分析 ---------- */
+let aiAudioB64='',aiAudioMime='',mediaRec=null,recChunks=[],recStream=null;
+function resetAiAudio(){
+  aiAudioB64='';aiAudioMime='';
+  const f=document.getElementById('ai-audio');if(f)f.value='';
+  setText('ai-audio-status','');setText('ai-int-gemini-status','');
+  const r=document.getElementById('ai-int-result');if(r)r.value='';
+  const a=document.getElementById('ai-audio-actions');if(a)a.style.display='none';
+  const pl=document.getElementById('ai-audio-player');if(pl){pl.style.display='none';pl.removeAttribute('src');}
+  const rb=document.getElementById('ai-rec-btn');if(rb){rb.textContent='⏺ その場で録音';rb.classList.remove('danger');}
+  if(mediaRec&&mediaRec.state!=='inactive'){try{mediaRec.stop();}catch(e){}}
+  if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null;}
+}
+async function loadAudioBlob(blob,name){
+  const pl=document.getElementById('ai-audio-player');
+  pl.src=URL.createObjectURL(blob);pl.style.display='block'; // 再生は元データ
+  setText('ai-audio-status','音声を準備中…');
+  // Geminiが読める形式かどうか。読めない形式（webm等）はWAVに変換して送る
+  const t=(blob.type||'').toLowerCase();
+  const safe=/(mp3|mpeg|wav|x-wav|aac|mp4|m4a|ogg|flac|aiff)/.test(t);
+  let sendBlob=blob,converted=false;
+  if(!safe){
+    try{sendBlob=await blobToWav16k(blob);converted=true;}
+    catch(e){sendBlob=blob;}
+  }
+  const sizeMB=sendBlob.size/1048576;
+  aiAudioMime=sendBlob.type||'audio/wav';
+  const r=new FileReader();
+  r.onload=()=>{
+    aiAudioB64=r.result.split(',')[1];
+    setHtml('ai-audio-status',`読み込み完了：${esc(name||'録音')}（${sizeMB.toFixed(1)}MB${converted?'・WAVに変換':''}）`+
+      (sizeMB>15?'<br><b style="color:var(--danger)">⚠ ファイルが大きめです。3〜5分程度に分けると安定します。</b>':''));
+    document.getElementById('ai-audio-actions').style.display='block';
+  };
+  r.readAsDataURL(sendBlob);
+}
+/* 録音(webm等)をGemini対応のWAV(16kHz・モノラル)に変換 */
+async function blobToWav16k(blob){
+  const arr=await blob.arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  const ac=new AC();
+  const decoded=await ac.decodeAudioData(arr);
+  ac.close&&ac.close();
+  const rate=16000,len=Math.max(1,Math.ceil(decoded.duration*rate));
+  const off=new OfflineAudioContext(1,len,rate);
+  const src=off.createBufferSource();src.buffer=decoded;src.connect(off.destination);src.start();
+  const rendered=await off.startRendering();
+  return encodeWav(rendered.getChannelData(0),rate);
+}
+function encodeWav(samples,rate){
+  const buf=new ArrayBuffer(44+samples.length*2),view=new DataView(buf);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)view.setUint8(o+i,s.charCodeAt(i));};
+  w(0,'RIFF');view.setUint32(4,36+samples.length*2,true);w(8,'WAVE');w(12,'fmt ');
+  view.setUint32(16,16,true);view.setUint16(20,1,true);view.setUint16(22,1,true);
+  view.setUint32(24,rate,true);view.setUint32(28,rate*2,true);view.setUint16(32,2,true);view.setUint16(34,16,true);
+  w(36,'data');view.setUint32(40,samples.length*2,true);
+  let o=44;for(let i=0;i<samples.length;i++){const s=Math.max(-1,Math.min(1,samples[i]));view.setInt16(o,s<0?s*0x8000:s*0x7FFF,true);o+=2;}
+  return new Blob([view],{type:'audio/wav'});
+}
+function handleAiAudio(e){const f=e.target.files[0];if(f)loadAudioBlob(f,f.name);}
+async function toggleRecording(){
+  const btn=document.getElementById('ai-rec-btn');
+  if(mediaRec&&mediaRec.state==='recording'){mediaRec.stop();return;}
+  try{
+    recStream=await navigator.mediaDevices.getUserMedia({audio:true});
+    recChunks=[];mediaRec=new MediaRecorder(recStream);
+    mediaRec.ondataavailable=ev=>{if(ev.data.size)recChunks.push(ev.data);};
+    mediaRec.onstop=()=>{
+      const blob=new Blob(recChunks,{type:mediaRec.mimeType||'audio/webm'});
+      loadAudioBlob(blob,'録音データ');
+      btn.textContent='⏺ その場で録音';btn.classList.remove('danger');
+      if(recStream){recStream.getTracks().forEach(t=>t.stop());recStream=null;}
+    };
+    mediaRec.start();
+    btn.textContent='⏹ 停止';btn.classList.add('danger');
+    setText('ai-audio-status','● 録音中…（停止を押すと取り込みます）');
+  }catch(err){alert('マイクを使用できませんでした：'+err.message);}
+}
+function buildInterviewPrompt(){
+  return `あなたは大学入試（総合型選抜・学校推薦型選抜）の面接指導の専門家です。
+以下は高校生の面接練習の録音です。内容を文字起こしし、各観点を1〜5の5段階で評価してください。
+声の大きさ・明瞭さ・話す速さ・言葉遣い・間の取り方・「えーと」等のフィラー・回答内容・論理性に注目してください。
+※表情や姿勢は録音では判断できないため、その点は無理に低く評価せず、講評に「録音では判断不可」と明記してください。
+高校生が次に何を直せばよいかを具体的に示してください。
+
+【最重要・厳守】録音に発話が無い、無音、聞き取れない、または面接の内容として評価できない場合は、
+絶対に内容を想像・創作しないでください。その場合は "audible" を false にし、
+qa は空配列 []、scores の各値は 0、good と improve は空文字、comment に「録音に発話が検出できませんでした」と記載してください。
+実際に聞こえた発話だけに基づいて評価してください。
+
+【評価観点（各1〜5点）】
+${INTERVIEW_CRIT.map((c,i)=>`${i+1}. ${c}`).join('\n')}
+
+【出力形式】必ず下記JSONのみを出力してください（前後に説明文を付けない）：
+{
+  "audible": 発話が聞き取れたら true、無音・聞き取れない場合は false,
+  "qa": [{"q":"面接官の質問", "a":"生徒の回答の要点と一言コメント"}],
+  "scores": {
+${INTERVIEW_CRIT.map(c=>`    "${c}": 1〜5の整数`).join(',\n')}
+  },
+  "good": "良かった点（2〜3文）",
+  "improve": "改善点・次への具体的アドバイス（2〜3文）",
+  "comment": "総合講評（録音から判断できない項目があれば明記。3〜4文）",
+  "transcript": "簡潔な文字起こし"
+}`;
+}
+async function analyzeInterviewWithGemini(){
+  const key=getGeminiKey();
+  if(!key){alert('先に「⚙ Gemini設定」でAPIキーを登録してください。');openGeminiSettings();return;}
+  if(!aiAudioB64){alert('先に録音ファイルを読み込んでください。');return;}
+  const btn=document.getElementById('ai-int-gemini-btn');const status=document.getElementById('ai-int-gemini-status');
+  const old=btn.textContent;btn.disabled=true;btn.textContent='分析中…';
+  status.textContent='⏳ Geminiが録音を文字起こし・分析しています…（長い録音は時間がかかります）';
+  try{
+    const parts=[{text:buildInterviewPrompt()},{inline_data:{mime_type:aiAudioMime,data:aiAudioB64}}];
+    const model=getGeminiModel();
+    const res=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({contents:[{parts}],generationConfig:{temperature:0.4,responseMimeType:'application/json'}})
+    });
+    if(!res.ok){
+      let msg='APIエラー '+res.status;
+      try{const ej=await res.json();if(ej.error&&ej.error.message)msg+='：'+ej.error.message;}catch(e){}
+      if(res.status===400)msg+='\n（APIキー、または音声形式が対応外の可能性。mp3 / wav / m4a を試してください）';
+      if(res.status===429)msg+='\n（無料枠の上限に達した可能性。少し待って再試行してください）';
+      throw new Error(msg);
+    }
+    const data=await res.json();
+    const txt=data&&data.candidates&&data.candidates[0]&&data.candidates[0].content&&data.candidates[0].content.parts[0].text;
+    if(!txt)throw new Error('応答が空でした。モデルを変えて再試行してください。');
+    setVal('ai-int-result',txt);applyInterviewResult();
+    status.textContent='✅ 分析を反映しました。内容を確認・修正して保存してください。';
+  }catch(err){status.textContent='❌ '+err.message;alert('分析に失敗しました：\n'+err.message);}
+  finally{btn.disabled=false;btn.textContent=old;}
+}
+function applyInterviewResult(){
+  const raw=val('ai-int-result');
+  if(!raw){alert('AIの返答を貼り付けてください');return;}
+  const m=raw.match(/\{[\s\S]*\}/);
+  if(!m){alert('JSONが見つかりませんでした。AIの返答をそのまま貼り付けてください。');return;}
+  let data;try{data=JSON.parse(m[0]);}catch(e){alert('JSONを読み取れませんでした：'+e.message);return;}
+  const noScore=!data.scores||Object.values(data.scores).every(v=>!v);
+  if(data.audible===false||(noScore&&(!data.qa||!data.qa.length))){
+    const st=document.getElementById('ai-int-gemini-status');
+    if(st)st.innerHTML='⚠ 録音から発話を検出できませんでした。評価は入力していません。';
+    alert('録音から発話を検出できませんでした。\n\n考えられる原因：\n・録音が無音、またはマイクの音量が小さい\n・対応していない音声形式\n\nスマホのボイスメモ等で録った mp3 / m4a ファイルでお試しください。');
+    return;
+  }
+  if(data.scores)buildCriteria('interviewCriteria',INTERVIEW_CRIT,data.scores);
+  if(Array.isArray(data.qa)&&data.qa.length){
+    document.getElementById('qaList').innerHTML='';
+    data.qa.forEach(x=>addQA(x.q||'',x.a||''));
+  }
+  if(data.good)setVal('se-good',data.good);
+  if(data.improve)setVal('se-improve',data.improve);
+  let memoAdd='';
+  if(data.comment)memoAdd+='【AI講評】'+data.comment;
+  if(data.transcript)memoAdd+=(memoAdd?'\n\n':'')+'【文字起こし】\n'+data.transcript;
+  if(memoAdd)setVal('se-memo',(val('se-memo')?val('se-memo')+'\n\n':'')+memoAdd);
+  toast('面接の分析を反映しました。確認・修正して保存してください');
+}
+
+/* ---------- 生徒カルテ（専用画面） ---------- */
+let currentChartId=null;
+function openStudentChart(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  currentChartId=id;
+  ['dash','students','sessions'].forEach(t=>document.getElementById('tab-'+t).style.display='none');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  const v=document.getElementById('studentChartView');
+  v.style.display='block';v.innerHTML=renderStudentChart(s);
+  window.scrollTo(0,0);
+}
+function refreshChartIfOpen(){
+  if(currentChartId&&document.getElementById('studentChartView').style.display==='block'){
+    const s=DB.students.find(x=>x.id===currentChartId);
+    if(s)document.getElementById('studentChartView').innerHTML=renderStudentChart(s);
+    else switchTab('students');
+  }
+}
+function newSessionForStudent(id){openSessionModal();document.getElementById('se-student').value=id;}
+function renderStudentChart(s){
+  const id=s.id;
+  const sess=DB.sessions.filter(x=>x.studentId===id).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const ec=sess.filter(x=>x.kind==='essay').length,rc=sess.filter(x=>x.kind==='reason').length,ic=sess.filter(x=>x.kind==='interview').length;
+  const info=[['志望大学',s.univ],['学部・学科',s.faculty],['選抜方式',s.type],['出願・試験時期',s.exam],['学年',s.grade]];
+  let h=`<div style="margin-bottom:14px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="btn gray sm" onclick="switchTab('students')">← 生徒一覧へ戻る</button>
+    <button class="btn ghost sm" onclick="printStudentSheet('${id}')">📄 カルテをPDFで保存</button>
+  </div>`;
+  h+=`<div class="card">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+      <h2 style="margin:0;font-size:22px">${esc(s.name)}</h2>
+      ${s.grade?`<span class="pill gray">${esc(s.grade)}</span>`:''}
+      ${s.type?`<span class="pill gray">${esc(s.type)}</span>`:''}
+      <div style="flex:1"></div>
+      <button class="btn ghost sm" onclick="switchTab('students');editStudent('${id}')">基本情報を編集</button>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px">
+      ${info.map(([k,v])=>`<div><div class="muted" style="font-size:12px">${k}</div><div>${esc(v||'-')}</div></div>`).join('')}
+    </div>
+    ${s.note?`<div style="margin-top:12px"><div class="muted" style="font-size:12px">メモ</div><div style="white-space:pre-wrap">${esc(s.note)}</div></div>`:''}
+  </div>`;
+  // 予定（出願・次回指導）
+  const dd=s.deadline?daysUntil(s.deadline):null,nd=s.nextLesson?daysUntil(s.nextLesson):null;
+  h+=`<div class="card" style="display:flex;gap:18px;flex-wrap:wrap">
+    <div style="flex:1;min-width:200px">
+      <div class="muted" style="font-size:12px">🎯 出願まで</div>
+      <div style="font-size:18px;font-weight:700">${s.deadline?`<span style="color:${deadlineColor(dd)}">${fmtCountdown(dd)}</span> <span style="font-size:13px;color:var(--muted)">（締切 ${esc(s.deadline)}）</span>`:'<span class="muted" style="font-size:14px">未設定</span>'}</div>
+    </div>
+    <div style="flex:1;min-width:200px">
+      <div class="muted" style="font-size:12px">📅 次の指導予定</div>
+      <div style="font-size:18px;font-weight:700">${s.nextLesson?`${esc(s.nextLesson)} <span style="font-size:13px;color:var(--brand)">（${fmtCountdown(nd)}）</span>`:'<span class="muted" style="font-size:14px">未設定</span>'}</div>
+    </div>
+  </div>`;
+  h+=`<div class="stats" style="margin-bottom:16px">
+    <div class="stat"><div class="n">${sess.length}</div><div class="l">指導回数（合計）</div></div>
+    <div class="stat"><div class="n" style="color:var(--essay)">${ec}</div><div class="l">小論文</div></div>
+    <div class="stat"><div class="n" style="color:var(--reason)">${rc}</div><div class="l">志望理由書</div></div>
+    <div class="stat"><div class="n" style="color:var(--interview)">${ic}</div><div class="l">面接</div></div>
+  </div>`;
+  const ess=sess.filter(x=>x.kind==='essay'&&avgScore(x)>0),rsn=sess.filter(x=>x.kind==='reason'&&avgScore(x)>0),intv=sess.filter(x=>x.kind==='interview'&&avgScore(x)>0);
+  h+=`<div class="card"><h2 class="sec">📈 成長の推移</h2>`;
+  if(ess.length||rsn.length||intv.length)h+=`<div class="detail-block">${buildGrowthChart(id)}</div>`+criteriaProgress('小論文',ess,ESSAY_CRIT,'#7c3aed')+criteriaProgress('志望理由書',rsn,REASON_CRIT,'#db2777')+criteriaProgress('面接',intv,INTERVIEW_CRIT,'#0d9488');
+  else h+=`<div class="muted">★評価のついた記録がまだありません。</div>`;
+  h+=`</div>`;
+  h+=`<div class="card"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;flex-wrap:wrap">
+    <h2 class="sec" style="margin:0">🗒️ 指導履歴（${sess.length}件）</h2>
+    <button class="btn sm" onclick="newSessionForStudent('${id}')">＋ 新しい記録</button></div>`;
+  if(!sess.length)h+=`<div class="muted">まだ記録がありません。「＋ 新しい記録」から追加できます。</div>`;
+  else h+=sess.map(x=>{
+    const av=avgScore(x),star=av?` ・ <span style="color:#f59e0b">★${av.toFixed(1)}</span>`:'';
+    const title=sessionTitle(x);
+    const hw=x.homework?`<div class="muted" style="margin-top:4px">📌 ${esc(trim(x.homework,40))} ${x.hwDone?'<span class="pill" style="background:#dcfce7;color:#16a34a">完了</span>':''}</div>`:'';
+    return `<div style="border-bottom:1px solid var(--line);padding:12px 4px" class="clickable" onclick="showDetail('${x.id}')">
+      <div class="badge-line"><span class="pill ${x.kind}">${KIND_LABEL[x.kind]}</span> <b>${esc(title)}</b></div>
+      <div class="muted">${esc(x.date)}${star}</div>${hw}</div>`;
+  }).join('');
+  h+=`</div>`;
+  return h;
+}
+
+/* ---------- 成長グラフ ---------- */
+function openGrowthModal(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  document.getElementById('growthTitle').textContent=s.name+' さんの成長の推移';
+  const ess=DB.sessions.filter(x=>x.studentId===id&&x.kind==='essay'&&avgScore(x)>0);
+  const rsn=DB.sessions.filter(x=>x.studentId===id&&x.kind==='reason'&&avgScore(x)>0);
+  const intv=DB.sessions.filter(x=>x.studentId===id&&x.kind==='interview'&&avgScore(x)>0);
+  let h='';
+  h+=`<div class="detail-block"><div class="dl">総合スコアの推移（5点満点・平均）</div>${buildGrowthChart(id)}</div>`;
+  h+=criteriaProgress('小論文',ess,ESSAY_CRIT,'#7c3aed');
+  h+=criteriaProgress('志望理由書',rsn,REASON_CRIT,'#db2777');
+  h+=criteriaProgress('面接',intv,INTERVIEW_CRIT,'#0d9488');
+  if(!ess.length&&!rsn.length&&!intv.length)h='<div class="empty"><div class="big">📊</div>★評価のついた指導記録がまだありません。</div>';
+  document.getElementById('growthBody').innerHTML=h;
+  document.getElementById('growthModal').style.display='flex';
+}
+function buildGrowthChart(studentId){
+  const KINDS=[['essay','小論文','#7c3aed'],['reason','志望理由書','#db2777'],['interview','面接','#0d9488']];
+  const ss=DB.sessions.filter(s=>s.studentId===studentId&&KINDS.some(k=>k[0]===s.kind)&&avgScore(s)>0)
+    .slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  if(!ss.length)return'<div class="muted">データがありません。</div>';
+  const dates=[...new Set(ss.map(s=>s.date))].sort();
+  const W=620,H=260,pad={l:36,r:16,t:18,b:46},iw=W-pad.l-pad.r,ih=H-pad.t-pad.b;
+  const px=i=>pad.l+(dates.length>1?i/(dates.length-1):0.5)*iw;
+  const py=v=>pad.t+(1-(v-1)/4)*ih;
+  let svg=`<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:640px">`;
+  for(let v=1;v<=5;v++){const y=py(v);svg+=`<line x1="${pad.l}" y1="${y}" x2="${W-pad.r}" y2="${y}" stroke="#eef1f5"/><text x="${pad.l-8}" y="${y+4}" text-anchor="end" font-size="11" fill="#9aa3af">${v}</text>`;}
+  dates.forEach((d,i)=>{svg+=`<text x="${px(i)}" y="${H-pad.b+22}" text-anchor="middle" font-size="10" fill="#9aa3af">${esc(d.slice(5).replace('-','/'))}</text>`;});
+  const draw=(kind,color)=>{
+    const pts=ss.filter(s=>s.kind===kind).map(s=>({x:px(dates.indexOf(s.date)),y:py(avgScore(s)),v:avgScore(s)}));
+    if(!pts.length)return'';
+    let p=pts.length>1?`<polyline fill="none" stroke="${color}" stroke-width="2.5" points="${pts.map(p=>p.x+','+p.y).join(' ')}"/>`:'';
+    p+=pts.map(pt=>`<circle cx="${pt.x}" cy="${pt.y}" r="4.5" fill="${color}"/><text x="${pt.x}" y="${pt.y-9}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${pt.v.toFixed(1)}</text>`).join('');
+    return p;
+  };
+  const present=KINDS.filter(k=>ss.some(s=>s.kind===k[0]));
+  svg+=present.map(k=>draw(k[0],k[2])).join('')+`</svg>`;
+  svg+=`<div style="display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:4px;font-size:13px">`+
+    present.map(k=>`<span><span style="display:inline-block;width:12px;height:12px;background:${k[2]};border-radius:3px;vertical-align:middle"></span> ${k[1]}</span>`).join('')+`</div>`;
+  return svg;
+}
+function criteriaProgress(label,sessions,crits,color){
+  if(!sessions.length)return'';
+  const sorted=sessions.slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+  const latest=sorted[sorted.length-1],first=sorted[0];
+  let h=`<div class="detail-block" style="margin-top:18px"><div class="dl" style="color:${color}">${label}：観点別（最新 ${esc(latest.date)}／全${sorted.length}回）</div>`;
+  crits.forEach(c=>{
+    const lv=(latest.scores||{})[c]||0,fv=(first.scores||{})[c]||0,diff=lv-fv;
+    const arrow=sorted.length>1?(diff>0?`<span style="color:#16a34a;font-weight:700">▲${diff}</span>`:diff<0?`<span style="color:#dc2626;font-weight:700">▼${-diff}</span>`:'<span class="muted">→</span>'):'';
+    h+=`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><span style="flex:0 0 160px;font-size:13px">${esc(c)}</span>
+      <span style="color:#f59e0b;letter-spacing:1px">${'★'.repeat(lv)}<span style="color:#d1d5db">${'★'.repeat(5-lv)}</span></span> ${arrow}</div>`;
+  });
+  return h+`</div>`;
+}
+
+/* ---------- 生徒カルテ（PDF書き出し） ---------- */
+function printStudentSheet(id){
+  const s=DB.students.find(x=>x.id===id);if(!s)return;
+  const sess=DB.sessions.filter(x=>x.studentId===id).slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  const dd=s.deadline?daysUntil(s.deadline):null,nd=s.nextLesson?daysUntil(s.nextLesson):null;
+  const info=[['志望大学',s.univ],['学部・学科',s.faculty],['選抜方式',s.type],['学年',s.grade],
+    ['出願締切',s.deadline?esc(s.deadline)+'（'+fmtCountdown(dd)+'）':'-'],
+    ['次の指導予定',s.nextLesson?esc(s.nextLesson)+'（'+fmtCountdown(nd)+'）':'-'],
+    ['出願・試験時期',s.exam]];
+  const ess=sess.filter(x=>x.kind==='essay'&&avgScore(x)>0),rsn=sess.filter(x=>x.kind==='reason'&&avgScore(x)>0),intv=sess.filter(x=>x.kind==='interview'&&avgScore(x)>0);
+  let growth;
+  if(ess.length||rsn.length||intv.length)growth=buildGrowthChart(id)+criteriaProgress('小論文',ess,ESSAY_CRIT,'#7c3aed')+criteriaProgress('志望理由書',rsn,REASON_CRIT,'#db2777')+criteriaProgress('面接',intv,INTERVIEW_CRIT,'#0d9488');
+  else growth='<div class="muted">★評価のついた記録はまだありません。</div>';
+  const hist=sess.map(x=>{
+    const av=avgScore(x);
+    const sc=x.scores&&Object.keys(x.scores).length?Object.entries(x.scores).filter(([,v])=>v>0).map(([k,v])=>`${esc(k)} ${'★'.repeat(v)}`).join('　'):'';
+    return `<div class="ks-item">
+      <div class="ks-h"><span class="fs-kind ${x.kind}">${KIND_LABEL[x.kind]}</span> <b>${esc(sessionTitle(x))}</b><span class="ks-date">${esc(x.date)}${av?' ・ ★'+av.toFixed(1):''}</span></div>
+      ${sc?`<div class="ks-sc">${sc}</div>`:''}
+      ${x.good?`<div class="ks-row"><b>良かった点：</b>${esc(x.good)}</div>`:''}
+      ${x.improve?`<div class="ks-row"><b>改善点：</b>${esc(x.improve)}</div>`:''}
+      ${x.homework?`<div class="ks-row"><b>宿題：</b>${esc(x.homework)}${x.hwDone?'（完了）':''}</div>`:''}
+    </div>`;
+  }).join('');
+  const sheet=`<div class="fs-wrap">
+    <div class="fs-head"><div class="fs-h1">指導記録カルテ</div>
+      <div class="fs-meta">${esc(s.name)} さん${s.univ?' ／ '+esc(s.univ)+(s.faculty?' '+esc(s.faculty):''):''} ／ 作成 ${new Date().toISOString().slice(0,10)}</div></div>
+    <div class="fs-sec"><h3>基本情報</h3><table class="fs-score">${info.map(([k,v])=>`<tr><td style="width:130px;color:#666">${k}</td><td>${v||'-'}</td></tr>`).join('')}</table>
+      ${s.note?`<div style="margin-top:8px"><b>メモ：</b>${esc(s.note)}</div>`:''}</div>
+    <div class="fs-sec"><h3>指導回数</h3><div>合計 ${sess.length} 回（小論文 ${sess.filter(x=>x.kind==='essay').length} ／ 志望理由書 ${sess.filter(x=>x.kind==='reason').length} ／ 面接 ${sess.filter(x=>x.kind==='interview').length}）</div></div>
+    <div class="fs-sec"><h3>成長の推移</h3>${growth}</div>
+    <div class="fs-sec"><h3>指導履歴（${sess.length}件）</h3>${hist||'<div class="muted">記録なし</div>'}</div>
+    <div class="fs-foot">入試指導 記録ノート</div>
+  </div>`;
+  document.getElementById('printSheet').innerHTML=sheet;
+  document.body.classList.add('print-sheet');
+  const after=()=>{document.body.classList.remove('print-sheet');window.removeEventListener('afterprint',after);};
+  window.addEventListener('afterprint',after);
+  window.print();
+}
+
+/* ---------- 生徒向けフィードバックシート（PDF） ---------- */
+function printFeedbackSheet(sessionId){
+  const s=DB.sessions.find(x=>x.id===sessionId);if(!s)return;
+  const st=DB.students.find(x=>x.id===s.studentId);
+  const title=sessionTitle(s);
+  let scoreHtml='';
+  if(s.scores&&Object.keys(s.scores).length){
+    const rows=Object.entries(s.scores).filter(([,v])=>v>0);
+    if(rows.length)scoreHtml='<table class="fs-score">'+rows.map(([k,v])=>
+      `<tr><td>${esc(k)}</td><td class="fs-star">${'★'.repeat(v)}<span style="color:#ccc">${'★'.repeat(5-v)}</span></td></tr>`).join('')+'</table>';
+  }
+  let qaHtml='';
+  if(s.kind==='interview'&&s.qa&&s.qa.length)
+    qaHtml='<div class="fs-sec"><h3>面接で扱った質問</h3>'+s.qa.map(x=>`<div class="fs-qa"><b>Q. ${esc(x.q)}</b><div>${esc(x.a)}</div></div>`).join('')+'</div>';
+  const sheet=`<div class="fs-wrap">
+    <div class="fs-head"><div class="fs-h1">フィードバックシート</div>
+      <div class="fs-meta">${esc(st?st.name:'')} さん ／ ${esc(s.date)} ／ ${KIND_LABEL[s.kind]}${st&&st.univ?' ／ 志望：'+esc(st.univ):''}</div></div>
+    <div class="fs-title"><span class="fs-kind ${s.kind}">${KIND_LABEL[s.kind]}</span> ${esc(title)}${(s.kind==='essay'||s.kind==='reason')&&s.words?`（${esc(s.words)}字）`:''}</div>
+    ${scoreHtml?`<div class="fs-sec"><h3>評価</h3>${scoreHtml}</div>`:''}
+    ${qaHtml}
+    ${s.good?`<div class="fs-sec"><h3>よかったところ</h3><div class="fs-body">${esc(s.good)}</div></div>`:''}
+    ${s.improve?`<div class="fs-sec"><h3>これから意識すること</h3><div class="fs-body">${esc(s.improve)}</div></div>`:''}
+    ${s.homework?`<div class="fs-sec fs-hw"><h3>次回までの宿題</h3><div class="fs-body">${esc(s.homework)}</div></div>`:''}
+    <div class="fs-foot">入試指導 記録ノート</div>
+  </div>`;
+  document.getElementById('printSheet').innerHTML=sheet;
+  document.body.classList.add('print-sheet');
+  const after=()=>{document.body.classList.remove('print-sheet');window.removeEventListener('afterprint',after);};
+  window.addEventListener('afterprint',after);
+  window.print();
+}
+
+/* ---------- ユーティリティ ---------- */
+function val(id){const e=document.getElementById(id);return e?e.value.trim():'';}
+function setVal(id,v){const e=document.getElementById(id);if(e)e.value=v==null?'':v;}
+function setText(id,v){const e=document.getElementById(id);if(e)e.textContent=v==null?'':v;}
+function setHtml(id,v){const e=document.getElementById(id);if(e)e.innerHTML=v==null?'':v;}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+function trim(s,n){s=String(s||'');return s.length>n?s.slice(0,n)+'…':s;}
+let toastT;
+function toast(msg){
+  let t=document.getElementById('toast');
+  if(!t){t=document.createElement('div');t.id='toast';
+    t.style.cssText='position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:11px 20px;border-radius:10px;font-size:14px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:.3s;opacity:0';
+    document.body.appendChild(t);}
+  t.textContent=msg;t.style.opacity='1';
+  clearTimeout(toastT);toastT=setTimeout(()=>t.style.opacity='0',1800);
+}
+
+/* 初期表示 */
+renderDash();
+</script>
+</body>
+</html>
